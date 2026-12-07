@@ -1,0 +1,30 @@
+server:
+  port: 5558
+
+spring:
+  application:
+    name: LMS-QueryService
+  datasource:
+    username: LMS
+    password: sarasu10
+    url: jdbc:oracle:thin:@localhost:1522:xe
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+
+logging:
+  file:
+    name: logs/app.log
+
+eureka:
+  client:
+    service-url:
+      defaultZone=http: //localhost:8761/eureka
+
+feign:
+  client:
+    config:
+      default:
+        retryer: feign.Retryer.NEVER_RETRY

@@ -1,0 +1,27 @@
+server:
+  port: 5560
+
+spring:
+  application:
+    name: LMS-EMICalculator
+  datasource:
+    username: LMS
+    password: sarasu10
+    url: jdbc:oracle:thin:@localhost:1522:xe
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    generate-ddl: false
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: emi-calculator-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+eureka:
+  client:
+    service-url:
+      defaultZone=http: //localhost:8761/eureka
