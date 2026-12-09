@@ -1,3 +1,4 @@
+
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -5,12 +6,10 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   devtools: {
-    // Remove this `apply` property to enable devtools for build as well
+    // Enable DevTools only during development
     apply: 'serve',
   },
   plugins: [react(), tailwindcss()],
-<<<<<<< HEAD
-=======
   server: {
     proxy: {
       '/api': {
@@ -20,5 +19,4 @@ export default defineConfig({
       },
     },
   },
->>>>>>> af30f39 (task)
 })
